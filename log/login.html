@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+    <fieldset>
+        <form>
+            <legend>Log in</legend>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required><br>
+            <input type="submit" id="login" value="Log in">
+        </form>
+        <a href="register.html">Chưa có tài khoản? Đăng kí</a>
+    </fieldset>
+    <script>
+        function login(username, password) {
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        const user = users.find(u => u.username === username && u.password === password);
+
+        if (user) {
+            // 👉 Lưu currentUser lại
+            localStorage.setItem('currentUser', JSON.stringify(user));
+
+            alert("Đăng nhập thành công!");
+            window.location.href = '../index.html';
+            return true;
+        } else {
+            alert("Sai tên tài khoản hoặc mật khẩu!");
+            return false;
+        }
+        }
+        document.getElementById('login').addEventListener('click', function(event) {
+            event.preventDefault(); // Ngăn chặn hành vi mặc định của nút submit
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            login(username, password);
+        });
+    </script>>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+    <fieldset>
+        <form>
+            <legend>Sign up</legend>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required><br>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required><br>
+            <input type="submit" id="signup" value="Sign up">
+            <a href = "login.html">Đến đăng nhập</a>
+        </form>
+    </fieldset>
+    <script>
+        function createAccount(username, password) {
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+
+        const exists = users.some(u => u.username === username);
+
+        if (exists) {
+            alert("Tài khoản đã tồn tại!");
+            return false;
+        }
+
+        users.push({ username, password });
+        localStorage.setItem('users', JSON.stringify(users));
+
+        alert("Tạo tài khoản thành công!");
+        window.location.href = 'login.html';
+        return true;
+        }
+        document.getElementById('signup').addEventListener('click', function(event) {
+            event.preventDefault(); // Ngăn chặn hành vi mặc định của nút submit
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            createAccount(username, password);
+        });
+    </script>
+</body>
+</html>

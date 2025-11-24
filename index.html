@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picture Management</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <header>
+        <div id="navbar">
+            <button class="btn-navbar" id="gal">Gallery</button>
+            <button class="btn-navbar">Upload</button>
+            <button class="btn-navbar">Profile</button>
+            <button class="btn-navbar" id="logout">Log out</button>
+        </div>
+        <div id="sidebar">
+            <h3 style="font-size: 2rem; padding-left: 10px;">Albums</h3>
+            <ul id="albumList"></ul>
+        </div>
+    </header>
+    <main>
+        <div id="content">
+            <h1>Welcome to Picture Management</h1>
+            <p id="introduction-para">Have you ever wonder if you have enough space for saving pictures? That question may be a common and may come in many 
+                minds. This website is designed for everyone to use it eassily and in efficient way to manage and save your pictures,
+                so you will never worry about the space again. Whatever you are a professional photographer or just a person who loves taking pictures,
+                this website is for you. Not like other websites, this website provides you with a lot of space for free and with high security to keep your pictures safe.
+                However, you can also name the picture and add some description and the date you upload it on to make it easier to find it later.
+                Also, you can create albums to organize your pictures better. And for that reason, i think this is quite a good website for you to use.
+            </p>
+            <section id="gallery">
+                <h2>Gallery</h2>
+                <div id="introduction-gallery">
+                    <p id="introduction-para">Here is your picture gallery. You can view, edit, and delete your pictures as you like. Use the upload button to add new pictures to your collection. 
+                        You can also create albums to organize your pictures better.
+                    </p>
+                </div>
+                <div id="upload">
+                    <button id="btnUpload">Upload Images</button>
+                    <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                    <button id="btn-cre-div">Tạo album</button>
+                </div>
+                <div id="galleryContainer"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Popup chỉnh sửa ảnh -->
+    <div id="editpic">
+        <div id="editBox">
+            <img id="editPreview" src="" alt="Preview">
+            <form id="editForm">
+                <label for="picName">Picture Name:</label>
+                <input type="text" id="picName" name="picName"><br><br>
+
+                <label for="picDesc">Description:</label>
+                <textarea id="picDesc" name="picDesc"></textarea><br><br>
+
+                <label for="picDate">Date:</label>
+                <input type="date" id="picDate" name="picDate"><br><br>
+
+                <button type="submit">Save</button>
+            </form>
+            <button id="btnDelete">Delete Selected</button>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
